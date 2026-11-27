@@ -1,0 +1,21 @@
+{
+  "name": "guido-flamengo",
+  "version": "1.0.0",
+  "description": "Guido x Flamengo — Você torce, eu cuido do resto. Inteligência de jornada de Match Day no Maracanã.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "flamengo",
+    "guido",
+    "matchday",
+    "maracana",
+    "pwa"
+  ],
+  "author": "Guido x Flamengo",
+  "license": "Proprietary"
+}
