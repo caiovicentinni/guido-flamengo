@@ -1,31 +1,31 @@
 {
   "pilotStats": {
-    "activatedFans": 1642,
+    "activatedFans": 1643,
     "targetFansWave1": 2000,
     "targetFansWave2": 8000,
-    "engagedJourneys": 1498,
+    "engagedJourneys": 1499,
     "savedOfflineTickets": 1380,
     "partnerActivations": 614,
-    "earlyGateArrivals": 1245,
+    "earlyGateArrivals": 1246,
     "totalFeedbacks": 428,
     "ratingSum": 2076,
     "reuseIntentCount": 412
   },
   "adminBroadcast": {
-    "activeAlert": "Operação Especial Maracanã Ativa • Portões abrem 3h antes do jogo",
+    "activeAlert": "🍺 Pós-Jogo: Rampa do Metrô com fila alta. Aproveite +35 min nos parceiros com benefício Sócio!",
     "alertLevel": "info",
-    "gateQueueStatus": "livre",
+    "gateQueueStatus": "pico",
     "sponsorMatchday": "Brahma & Uber • Matchday Rubro-Negro",
-    "updatedAt": "2026-11-27T17:03:07.679Z"
+    "updatedAt": "2026-11-27T17:12:45.136Z"
   },
   "companionBreakdown": {
     "familia": 42,
-    "amigos": 31,
+    "amigos": 32,
     "casal": 16,
     "sozinho": 11
   },
   "transportBreakdown": {
-    "metro": 58,
+    "metro": 59,
     "uber": 24,
     "carro": 11,
     "onibus": 7
@@ -43,6 +43,19 @@
     "Clima": 295
   },
   "recentJourneys": [
+    {
+      "id": "JRN-6416",
+      "fanName": "Gabriel",
+      "matchId": "flu",
+      "matchTitle": "FLA x FLU",
+      "sector": "Setor Norte",
+      "gate": "PORTÃO E",
+      "companion": "Com amigos",
+      "origin": "Copacabana",
+      "transport": "metro",
+      "suggestedDeparture": "13:27",
+      "createdAt": "2026-11-27T18:06:00.616Z"
+    },
     {
       "id": "JRN-1001",
       "fanName": "Gabriel",

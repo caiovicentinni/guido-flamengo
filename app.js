@@ -127,8 +127,8 @@ const savedLocal = (() => {
 })();
 
 const GUIDO_STATE = {
-  // 'pure-app' (Default pure mobile fan experience), 'assisted' (Phone + Journey Helper), 'four-phones' (4 screens side-by-side)
-  viewMode: savedLocal.viewMode || 'assisted',
+  // Dedicated mode per page ('pure-app' | 'assisted' | 'four-phones')
+  viewMode: window.GUIDO_FIXED_MODE || 'pure-app',
   activeTab: savedLocal.activeTab || 'inicio',
   roteiroStage: savedLocal.roteiroStage || 'partir',
   fanName: savedLocal.fanName || 'Gabriel',
@@ -2010,11 +2010,11 @@ function renderFourPhonesShowcase() {
               ${renderStatusBar('19:45')}
               <div class="phone-viewport">
                 <div class="app-topbar">
-                  <button class="app-topbar-btn" onclick="setViewMode('assisted'); switchTab('inicio');">
+                  <button class="app-topbar-btn" onclick="openGuidoModal('select-match-sector')">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
                   </button>
                   <span class="app-topbar-title">Sua experiência</span>
-                  <button class="app-topbar-btn" onclick="setViewMode('assisted'); switchTab('roteiro'); setRoteiroStage('${scr.stage}');">
+                  <button class="app-topbar-btn" onclick="openGuidoModal('select-match-sector')">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
                       <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
@@ -2190,18 +2190,6 @@ function renderRightSidebar() {
           </div>
         </div>
       </div>
-
-      <a
-        href="admin.html"
-        style="text-decoration:none;"
-        class="info-action-card"
-        title="Abrir Painel de Administração do Flamengo"
-      >
-        <div>
-          <div style="font-size:10px; font-weight:800; color:var(--fla-red); text-transform:uppercase;">AMBIENTE SEPARADO</div>
-          <div style="font-size:12.5px; font-weight:800; color:#FFF;">🔐 Abrir Painel de Administração &gt;</div>
-        </div>
-      </a>
     </aside>
   `;
 }
@@ -2545,13 +2533,14 @@ function renderApp() {
   const root = document.getElementById('app-root');
   if (!root) return;
 
+  const activeViewMode = window.GUIDO_FIXED_MODE || GUIDO_STATE.viewMode;
   let workspaceContent = '';
   let layoutClass = '';
 
-  if (GUIDO_STATE.viewMode === 'four-phones') {
+  if (activeViewMode === 'four-phones') {
     layoutClass = 'layout-4phones';
     workspaceContent = renderFourPhonesShowcase();
-  } else if (GUIDO_STATE.viewMode === 'pure-app') {
+  } else if (activeViewMode === 'pure-app') {
     layoutClass = 'layout-4phones';
     workspaceContent = `
       <main class="phone-stage" style="padding: 10px 0;">
@@ -2586,21 +2575,6 @@ function renderApp() {
         ${getGuidoLogoSVG()}
         <div class="brand-divider"></div>
         <div class="brand-tagline"><span>Você torce,</span> eu cuido do resto</div>
-      </div>
-
-      <div class="view-mode-switcher">
-        <button class="mode-btn ${GUIDO_STATE.viewMode === 'pure-app' ? 'active' : ''}" onclick="setViewMode('pure-app')">
-          📲 Modo Celular (Só Usuário)
-        </button>
-        <button class="mode-btn ${GUIDO_STATE.viewMode === 'assisted' ? 'active' : ''}" onclick="setViewMode('assisted')">
-          📱 App + Atalhos da Jornada
-        </button>
-        <button class="mode-btn ${GUIDO_STATE.viewMode === 'four-phones' ? 'active' : ''}" onclick="setViewMode('four-phones')">
-          ✨ 4 Telas Lado a Lado
-        </button>
-        <a href="admin.html" class="mode-btn" style="text-decoration:none; border-left:1px solid var(--border-subtle);">
-          🔐 Painel Admin Flamengo ↗
-        </a>
       </div>
     </header>
 

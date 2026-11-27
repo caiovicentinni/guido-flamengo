@@ -234,6 +234,9 @@ const server = http.createServer(async (req, res) => {
   }
 
   let relPath = safeUrl === '/' ? 'index.html' : decodeURIComponent(safeUrl.replace(/^\/+/, ''));
+  if (relPath === 'celular') relPath = 'celular.html';
+  if (relPath === 'jornada') relPath = 'jornada.html';
+  if (relPath === '4telas') relPath = '4telas.html';
   if (relPath === 'admin') relPath = 'admin.html';
   if (relPath === 'app') relPath = 'index.html';
 

@@ -159,9 +159,6 @@ function renderAdmin() {
         <button class="mode-btn active" onclick="fetchLiveMetrics()">
           🟢 Telemetria Ao Vivo (Atualizar)
         </button>
-        <a href="index.html" class="mode-btn" style="text-decoration:none;">
-          📱 Abrir Aplicativo do Torcedor ↗
-        </a>
       </div>
     </header>
 

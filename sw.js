@@ -1,7 +1,10 @@
-const CACHE_NAME = 'guido-fla-v3';
+const CACHE_NAME = 'guido-fla-v4';
 const ASSETS = [
   '/',
   '/index.html',
+  '/celular.html',
+  '/jornada.html',
+  '/4telas.html',
   '/admin.html',
   '/styles.css',
   '/app.js',
