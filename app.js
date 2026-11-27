@@ -1833,6 +1833,16 @@ function renderScreenPerfil() {
         </div>
       </div>
 
+      <div class="info-action-card" style="cursor:default;">
+        <div>
+          <div class="info-action-title">📲 Instalar o Guido no celular</div>
+          <div class="info-action-sub">
+            <strong>iPhone:</strong> toque em Compartilhar → "Adicionar à Tela de Início".<br/>
+            <strong>Android:</strong> toque em ⋮ → "Instalar aplicativo" (ou no botão "Instalar app" no topo).
+          </div>
+        </div>
+      </div>
+
       <button class="btn-primary-red" onclick="openGuidoModal('group-pass')">
         📲 Compartilhar Card Vivo da Jornada no WhatsApp
       </button>
@@ -2533,7 +2543,47 @@ function renderApp() {
   const root = document.getElementById('app-root');
   if (!root) return;
 
-  const activeViewMode = window.GUIDO_FIXED_MODE || GUIDO_STATE.viewMode;
+  // On phones/narrow screens every page becomes a real full-screen app (no phone mockup)
+  const isNarrow = window.matchMedia('(max-width: 820px)').matches;
+  const fixedMode = window.GUIDO_FIXED_MODE || GUIDO_STATE.viewMode;
+  const activeViewMode = isNarrow ? 'pure-app' : fixedMode;
+  const nativeMode = activeViewMode === 'pure-app';
+  document.body.classList.toggle('native-body', nativeMode);
+
+  if (nativeMode) {
+    const prevEl = document.getElementById('phone-viewport');
+    const prevScroll = prevEl ? prevEl.scrollTop : 0;
+    const viewKey = GUIDO_STATE.activeTab + '|' + GUIDO_STATE.roteiroStage;
+    const keepScroll = GUIDO_STATE._viewKey === viewKey;
+    GUIDO_STATE._viewKey = viewKey;
+
+    root.innerHTML = `
+      <div class="native-app">
+        <header class="native-header">
+          <div style="display:flex; align-items:center; gap:10px; cursor:pointer;" onclick="switchTab('inicio')">
+            ${getGuidoLogoSVG()}
+          </div>
+          ${GUIDO_DEFERRED_INSTALL ? `
+            <button class="native-install-btn" onclick="installGuidoApp()">⬇ Instalar app</button>
+          ` : `
+            <span class="native-tagline"><span>Você torce,</span> eu cuido do resto</span>
+          `}
+        </header>
+        <div class="native-content" id="phone-viewport">
+          ${renderPhoneContent()}
+        </div>
+        ${renderBottomTabBar()}
+      </div>
+      ${renderActiveModal()}
+    `;
+
+    if (keepScroll) {
+      const el = document.getElementById('phone-viewport');
+      if (el) el.scrollTop = prevScroll;
+    }
+    return;
+  }
+
   let workspaceContent = '';
   let layoutClass = '';
 
@@ -2769,8 +2819,32 @@ window.showToast = function(msg) {
   }, 3200);
 };
 
+// PWA install prompt (Android/Chrome/Edge). iPhone uses Share > Add to Home Screen.
+let GUIDO_DEFERRED_INSTALL = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  GUIDO_DEFERRED_INSTALL = e;
+  renderApp();
+});
+window.addEventListener('appinstalled', () => {
+  GUIDO_DEFERRED_INSTALL = null;
+  renderApp();
+  showToast('Guido instalado! Procure o ícone na sua tela inicial.');
+});
+window.installGuidoApp = async function() {
+  if (!GUIDO_DEFERRED_INSTALL) return;
+  GUIDO_DEFERRED_INSTALL.prompt();
+  try { await GUIDO_DEFERRED_INSTALL.userChoice; } catch (e) {}
+  GUIDO_DEFERRED_INSTALL = null;
+  renderApp();
+};
+
 document.addEventListener('DOMContentLoaded', () => {
   renderApp();
   fetchLiveMaracanaWeather();
   syncWithAdminBackend();
+  const mq = window.matchMedia('(max-width: 820px)');
+  const onChange = () => renderApp();
+  if (mq.addEventListener) mq.addEventListener('change', onChange);
+  else if (mq.addListener) mq.addListener(onChange);
 });
